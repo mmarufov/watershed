@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.context/
+.DS_Store
+
+.env
+.env.*
+!.env.example
+.vercel/

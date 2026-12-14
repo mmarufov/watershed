@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/icon.svg" />
+    <title>Watershed • Terrain simulator</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <svg class="logo" width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <rect width="34" height="34" rx="10" fill="#204e40" />
+        <g stroke="#ecffda" stroke-width="1.7" stroke-linejoin="round">
+          <path d="M5 20l8-12 6 9 4-6 6 9M5 24l8-10 6 8 4-5 6 7M7 27l6-7 6 6 4-3 4 4" />
+        </g>
+      </svg>
+      <strong>Watershed</strong><span class="sub">Terrain simulator</span>
+      <div class="spacer"></div>
+      <button id="help" title="How to use" aria-label="How to use">
+        <i data-lucide="circle-help"></i>
+      </button>
+      <button id="export" title="Download 3D model" aria-label="Export GLB">
+        <i data-lucide="box"></i><span>Export GLB</span>
+      </button>
+      <button id="snapshot" title="Save an image">
+        <i data-lucide="camera"></i><span>Snapshot</span>
+      </button>
+      <button class="primary" id="new"><i data-lucide="shuffle"></i><span>New terrain</span></button>
+    </header>
+    <main>
+      <section id="stage">
+        <canvas id="scene" aria-label="Interactive 3D river basin"></canvas>
+        <div id="loading">Carving valleys…</div>
+        <nav class="panel" id="views">
+          <button data-view="natural" class="chosen"><i data-lucide="mountain"></i>Natural</button>
+          <button data-view="contours"><i data-lucide="map"></i>Contours</button>
+          <button data-view="flow"><i data-lucide="waves"></i>Flow</button>
+        </nav>
+        <div class="panel" id="tools">
+          <button data-tool="orbit" class="chosen" title="Orbit (1)" aria-label="Orbit">
+            <i data-lucide="hand"></i>
+          </button>
+          <hr />
+          <button data-tool="raise" title="Raise terrain (2)" aria-label="Raise terrain">
+            <i data-lucide="mountain-snow"></i>
+          </button>
+          <button data-tool="lower" title="Dig channel (3)" aria-label="Dig channel">
+            <i data-lucide="shovel"></i>
+          </button>
+          <button data-tool="smooth" title="Smooth terrain (4)" aria-label="Smooth terrain">
+            <i data-lucide="blend"></i>
+          </button>
+          <button data-tool="pour" title="Pour water (5)" aria-label="Pour water">
+            <i data-lucide="droplets"></i>
+          </button>
+          <hr />
+          <button id="undo" disabled title="Undo last stroke (Z)" aria-label="Undo">
+            <i data-lucide="undo-2"></i>
+          </button>
+        </div>
+        <div id="brush" class="panel" hidden>
+          <label>Brush size <output for="size"></output></label
+          ><input aria-label="Brush size" type="range" id="size" min="2" max="18" value="7" />
+        </div>
+        <div id="compass">
+          <b>N</b>
+          <div></div>
+        </div>
+        <div id="hint">Drag to orbit · Scroll to zoom</div>
+        <div id="transport" class="panel">
+          <button id="pause" class="primary" title="Pause (Space)" aria-label="Pause">
+            <i data-lucide="pause"></i>
+          </button>
+          <time>00:00</time>
+          <div class="line"></div>
+          <button data-speed="0.5">½×</button><button data-speed="1" class="chosen">1×</button
+          ><button data-speed="2">2×</button>
+          <div class="line"></div>
+          <button id="reset" title="Restart landscape" aria-label="Restart landscape">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <button id="home" class="panel" title="Reset camera" aria-label="Reset camera">
+          <i data-lucide="scan"></i>
+        </button>
+      </section>
+      <button class="panel" id="mobile" aria-label="Toggle settings">
+        <i data-lucide="sliders-horizontal"></i>
+      </button>
+      <aside class="panel">
+        <div class="group">
+          <h2>Landscape <span id="seed"></span></h2>
+          <div class="select">
+            <i data-lucide="mountain"></i
+            ><select aria-label="Landscape" id="preset">
+              <option value="alpine">Alpine valley</option>
+              <option value="caldera">Volcanic caldera</option>
+              <option value="delta">River delta</option></select
+            ><i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+        <div class="group">
+          <h2>Simulation</h2>
+          <label for="rain"><i data-lucide="cloud-rain"></i>Rainfall<output for="rain"></output></label
+          ><input type="range" id="rain" value="0" aria-label="Rainfall" />
+          <label for="spring"
+            ><i data-lucide="droplet"></i>Spring flow<output for="spring"></output></label
+          ><input type="range" id="spring" value="70" aria-label="Spring flow" />
+          <label for="erosion"><i data-lucide="wind"></i>Erosion<output for="erosion"></output></label
+          ><input type="range" id="erosion" value="40" aria-label="Erosion" />
+        </div>
+        <div class="group">
+          <h2>Water coverage <span id="status">Live</span></h2>
+          <div class="number" id="coverage"></div>
+          <canvas id="graph" width="460" height="108"></canvas>
+          <div class="axis"><span id="past">0 s</span><span>Now</span></div>
+        </div>
+        <div class="group rewind">
+          <label for="timeline"
+            ><i data-lucide="history"></i>Rewind<output for="timeline">Now</output></label
+          >
+          <input
+            id="timeline"
+            type="range"
+            aria-label="Rewind timeline"
+            min="0"
+            max="1"
+            value="1"
+            disabled
+          />
+        </div>
+      </aside>
+    </main>
+    <dialog>
+      <h1>Explore the watershed</h1>
+      <p>Drag to orbit, scroll to zoom. Use the frame icon to return home.</p>
+      <p>
+        Press 1 for orbit, 2 to raise a dam, 3 to dig, 4 to smooth or 5 to pour water. Drag across the
+        model to paint. Press Z to rewind to the start of your last stroke.
+      </p>
+      <p>
+        Space pauses the solver. Try blocking a stream and watch the lake fill. Water coverage includes
+        the sea. The graph shows the last minute of simulated time.
+      </p>
+      <p>
+        Rewind pauses on a past state. Drag back to Now to return. Editing or resuming from the past
+        discards later states and keeps your current slider settings.
+      </p>
+      <p>New terrain changes the seed. Restart restores the current landscape and clears your edits.</p>
+      <form method="dialog"><button class="primary">Got it</button></form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
