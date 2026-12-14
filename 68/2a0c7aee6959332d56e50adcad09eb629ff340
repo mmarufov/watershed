@@ -1,0 +1,51 @@
+.gitignore
+  s_d58edc382e3df5::t_03c4fd6a390e0a 1-9
+README.md
+  s_d58edc382e3df5::t_25abf5df2663d9 1-34
+index.html
+  s_d58edc382e3df5::t_848a4530eefc46 1-155
+package-lock.json
+  s_d58edc382e3df5::t_49308c85909c47 1-1184
+package.json
+  s_d58edc382e3df5::t_e7f475be23eb3c 1-20
+public/icon.svg
+  s_d58edc382e3df5::t_0d1ae574169120 1
+src/basin.js
+  s_d58edc382e3df5::t_58c021b2e0ece0 1-98
+src/export.js
+  s_d58edc382e3df5::t_94c7c6991780fc 1-82
+src/forest.js
+  s_d58edc382e3df5::t_1e5e196f8e4456 1-58
+src/hydro.js
+  s_d58edc382e3df5::t_71a873f4120cad 1-158
+src/main.js
+  s_d58edc382e3df5::t_e8318db500fc7c 1-349
+src/renderer.js
+  s_d58edc382e3df5::t_d998d7face04b3 1-300
+src/style.css
+  s_d58edc382e3df5::t_511ccd9232b6e4 1-539
+src/terrain.js
+  s_d58edc382e3df5::t_206728a57028b9 1-138
+test/basin.test.js
+  s_d58edc382e3df5::t_786d7c05d5e0cd 1-126
+test/hydro.test.js
+  s_d58edc382e3df5::t_584b5ce1736992 1-102
+test/terrain.test.js
+  s_d58edc382e3df5::t_bdb0695936f721 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "682a0c7aee6959332d56e50adcad09eb629ff340",
+  "prompts": {},
+  "sessions": {
+    "s_d58edc382e3df5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2608d-647c-72e2-9398-86026ffaf4f8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Muhammadjon Marufov <marufov254@gmail.com>"
+    }
+  }
+}
